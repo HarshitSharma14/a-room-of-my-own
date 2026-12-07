@@ -233,15 +233,10 @@ body { background: #242b38; }
 .object-dialog--cat .object-panel::before {display:none;}
 .object-dialog--cat .object-close {top:-48px;right:0;color:#ffffff99;border-color:#ffffff33;}
 .object-dialog--cat .object-close:hover,.object-dialog--cat .object-close:focus-visible {color:#ffffff;background:#ffffff22;}
-.wispr-minimal-flow {display:flex;align-items:center;gap:20px;width:100%;}
-.wispr-icon-wrap {position:relative;flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#7c5cff,#5136c7);box-shadow:0 0 24px #7c5cffaa,0 4px 12px #00000060;}
-.wispr-icon-wrap img {width:26px;height:26px;object-fit:contain;}
-.wispr-pulse-ring {position:absolute;inset:-5px;border-radius:18px;border:2px solid #a88bff;opacity:0;pointer-events:none;}
-.wispr-icon-wrap.is-speaking .wispr-pulse-ring {animation:wisprPulse 1.2s infinite ease-out;}
-@keyframes wisprPulse {0%{transform:scale(0.95);opacity:0.8;}100%{transform:scale(1.35);opacity:0;}}
-.wispr-word-flow {flex:1;font:22px/1.5 system-ui,-apple-system,sans-serif;color:#ffffff;text-shadow:0 2px 12px #000000d0,0 1px 3px #000000;word-wrap:break-word;}
-.wispr-word-flow .wispr-word {display:inline-block;margin-right:6px;animation:wordFlowIn .22s cubic-bezier(0.16,1,0.3,1) forwards;}
-.wispr-word-flow .wispr-word-latest {color:#a88bff;font-weight:600;text-shadow:0 0 16px #a88bff,0 2px 8px #000000;}
+.cat-speech {display:flex;align-items:center;gap:20px;width:100%;}
+.cat-speech-text {flex:1;font:22px/1.5 system-ui,-apple-system,sans-serif;color:#ffffff;text-shadow:0 2px 12px #000000d0,0 1px 3px #000000;word-wrap:break-word;}
+.cat-speech-text .cat-speech-word {display:inline-block;margin-right:6px;animation:wordFlowIn .22s cubic-bezier(0.16,1,0.3,1) forwards;}
+.cat-speech-text .cat-speech-word-latest {color:#a88bff;font-weight:600;text-shadow:0 0 16px #a88bff,0 2px 8px #000000;}
 @keyframes wordFlowIn {from{opacity:0;transform:translateX(-10px) scale(0.9);}to{opacity:1;transform:translateX(0) scale(1);}}
 .object-dialog--phone .object-traveler {z-index:2;overflow:visible;border-radius:0;filter:drop-shadow(0 24px 45px #050a12c0);-webkit-mask-image:none;mask-image:none;perspective:1200px;}
 .phone-machine {position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 50%;border-radius:36px;background:#151922;border:3px solid #3a4154;box-shadow:inset 0 0 12px #00000080,0 12px 30px #000000a0;}
@@ -292,8 +287,6 @@ body { background: #242b38; }
 .win-dot--red {background:#ff5f56;box-shadow:0 0 6px #ff5f5688;}
 .win-dot--yellow {background:#ffbd2e;box-shadow:0 0 6px #ffbd2e88;}
 .win-dot--green {background:#27c93f;box-shadow:0 0 6px #27c93f88;}
-.laptop-wispr-badge {display:inline-flex;align-items:center;gap:6px;padding:3px 8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:4px;color:#ffffff;font:600 10px/1 ui-monospace,monospace;letter-spacing:.08em;}
-.laptop-wispr-icon {width:14px;height:14px;object-fit:contain;filter:drop-shadow(0 0 4px rgba(255,255,255,.6));}
 .laptop-title-tab {color:#7ec9f5;font-size:10px;letter-spacing:.12em;font-weight:600;}
 .laptop-nav-pills {margin-left:auto;display:flex;align-items:center;gap:6px;}
 .laptop-nav-pill {font:10px/1.4 ui-monospace,monospace;color:#9fc8db;text-decoration:none;padding:3px 9px;border-radius:4px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);transition:all .15s;}
@@ -302,8 +295,6 @@ body { background: #242b38; }
 .laptop-intro-block {margin-bottom:34px;padding-bottom:28px;border-bottom:1px solid rgba(86,182,238,.15);}
 .laptop-badge-row {display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px;}
 .badge-role {font:700 9.5px/1.4 ui-monospace,monospace;letter-spacing:.18em;color:#38bdf8;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);padding:3px 8px;border-radius:4px;}
-.badge-wispr {display:inline-flex;align-items:center;gap:6px;font:700 9.5px/1.4 ui-monospace,monospace;letter-spacing:.14em;color:#ffffff;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.3);padding:3px 8px;border-radius:4px;box-shadow:0 0 10px rgba(255,255,255,.12);}
-.badge-wispr-icon {width:12px;height:12px;object-fit:contain;}
 .badge-avail {display:inline-flex;align-items:center;gap:6px;font:600 9.5px/1.4 ui-monospace,monospace;letter-spacing:.14em;color:#4ade80;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.25);padding:3px 8px;border-radius:4px;}
 .pulse-dot {width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;}
 .laptop-headline {margin:0 0 16px;font:normal clamp(22px,3.2vw,34px)/1.26 Georgia,serif;color:#f8fafc;letter-spacing:-.03em;}

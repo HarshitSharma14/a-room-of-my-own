@@ -44,10 +44,6 @@ export function createObjectSection({id,room,button,scene,image,getView,getFootM
           <span class="win-dot win-dot--yellow"></span>
           <span class="win-dot win-dot--green"></span>
         </div>
-        <div class="laptop-wispr-badge">
-          <img src="./art/wispr-flow-icon-light.png" alt="Wispr Flow" class="laptop-wispr-icon" />
-          <span>Wispr Flow</span>
-        </div>
         <span class="laptop-title-tab">harshit@portfolio: ~/workspace</span>
         <div class="laptop-nav-pills" role="tablist">
           <a href="#laptop-overview" class="laptop-nav-pill">Overview</a>
@@ -60,10 +56,6 @@ export function createObjectSection({id,room,button,scene,image,getView,getFootM
       <div id="laptop-overview" class="laptop-intro-block">
         <div class="laptop-badge-row">
           <span class="badge-role">FORWARD DEPLOYED ENGINEER</span>
-          <span class="badge-wispr">
-            <img src="./art/wispr-flow-icon-light.png" alt="Wispr Flow" class="badge-wispr-icon" />
-            <span>WISPR FLOW '26</span>
-          </span>
           <span class="badge-avail"><span class="pulse-dot"></span> OPEN TO BUILD</span>
         </div>
         <h2 class="laptop-headline">Entrepreneur trapped in the body of a software engineer.</h2>
@@ -317,12 +309,8 @@ export function createObjectSection({id,room,button,scene,image,getView,getFootM
       <span class="object-footer">A ROOM OF MY OWN</span>`;
   const catPanelBody=`
       <button class="object-close" type="button" aria-label="Close ${content.label} section" autofocus>×</button>
-      <div class="wispr-minimal-flow">
-        <div class="wispr-icon-wrap" aria-hidden="true">
-          <img src="./art/wispr-flow-icon-light.png" alt="" />
-          <span class="wispr-pulse-ring"></span>
-        </div>
-        <div class="wispr-word-flow" id="cat-speech-output" aria-live="polite"></div>
+      <div class="cat-speech">
+        <div class="cat-speech-text" id="cat-speech-output" aria-live="polite"></div>
       </div>`;
   const phonePanelBody=`
       <button class="object-close" type="button" aria-label="Close ${content.label} section" autofocus>×</button>
@@ -440,7 +428,6 @@ export function createObjectSection({id,room,button,scene,image,getView,getFootM
   const catClosedImg=isCat?dialog.querySelector('.cat-front--closed'):null;
   const catTalkingImg=isCat?dialog.querySelector('.cat-front--talking'):null;
   const catSpeechOutput=isCat?dialog.querySelector('#cat-speech-output'):null;
-  const catWisprWrap=isCat?dialog.querySelector('.wispr-icon-wrap'):null;
 
   function stopCatSpeech(){
     soundFX.stopCatMeow();
@@ -450,7 +437,6 @@ export function createObjectSection({id,room,button,scene,image,getView,getFootM
     catSpeaking=false;
     if(catClosedImg)catClosedImg.style.display='block';
     if(catTalkingImg)catTalkingImg.style.display='none';
-    if(catWisprWrap)catWisprWrap.classList.remove('is-speaking');
   }
 
   function startCatSpeech(){
@@ -459,9 +445,8 @@ export function createObjectSection({id,room,button,scene,image,getView,getFootM
     catSpeaking=true;
     soundFX.playCatMeow();
     if(catSpeechOutput)catSpeechOutput.innerHTML='';
-    if(catWisprWrap)catWisprWrap.classList.add('is-speaking');
 
-    const speechText="Meow! Harshit built this entire room using Wispr Flow. Instead of typing every line of code, he just spoke his thoughts out loud — and Wispr Flow turned his voice into fluid code, interactive logic, and stories. Every interaction in this room started as a spoken idea!";
+    const speechText="Meow! I'm the real boss here. Harshit just writes the code — backends, AI agents, and this room. Go check out the laptop!";
     const words=speechText.split(' ');
     let wordIndex=0;
 
@@ -479,10 +464,10 @@ export function createObjectSection({id,room,button,scene,image,getView,getFootM
         const word=words[wordIndex++];
         if(wordIndex%4===1) soundFX.playCatChirp();
         const span=document.createElement('span');
-        span.className='wispr-word wispr-word-latest';
+        span.className='cat-speech-word cat-speech-word-latest';
         span.textContent=word;
-        const prevLatest=catSpeechOutput.querySelector('.wispr-word-latest');
-        if(prevLatest&&prevLatest!==span)prevLatest.classList.remove('wispr-word-latest');
+        const prevLatest=catSpeechOutput.querySelector('.cat-speech-word-latest');
+        if(prevLatest&&prevLatest!==span)prevLatest.classList.remove('cat-speech-word-latest');
         catSpeechOutput.append(span);
         catSpeechOutput.scrollTop=catSpeechOutput.scrollHeight;
       }else{
@@ -490,7 +475,6 @@ export function createObjectSection({id,room,button,scene,image,getView,getFootM
         if(catMouthTimer){clearInterval(catMouthTimer);catMouthTimer=null;}
         if(catClosedImg)catClosedImg.style.display='block';
         if(catTalkingImg)catTalkingImg.style.display='none';
-        if(catWisprWrap)catWisprWrap.classList.remove('is-speaking');
         catAutoReturnTimer=setTimeout(()=>{
           if(active&&direction>0)close();
         },1800);
