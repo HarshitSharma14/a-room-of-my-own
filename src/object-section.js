@@ -59,7 +59,7 @@ export function createObjectSection({id,room,button,scene,image,getView,getFootM
       
       <div id="laptop-overview" class="laptop-intro-block">
         <div class="laptop-badge-row">
-          <span class="badge-role">SOFTWARE ENGINEER</span>
+          <span class="badge-role">FORWARD DEPLOYED ENGINEER</span>
           <span class="badge-wispr">
             <img src="./art/wispr-flow-icon-light.png" alt="Wispr Flow" class="badge-wispr-icon" />
             <span>WISPR FLOW '26</span>
@@ -94,7 +94,7 @@ export function createObjectSection({id,room,button,scene,image,getView,getFootM
               <span class="link-icon">🏆</span> Codeforces (Peak: 1218)
             </a>
             <span class="meta-link-btn meta-link-btn--static">
-              <span class="link-icon">🎯</span> JEE Advanced (Top 9%)
+              <span class="link-icon">🎯</span> JEE Advanced 2023 (AIR 15,604)
             </span>
           </div>
         </div>
@@ -111,7 +111,7 @@ export function createObjectSection({id,room,button,scene,image,getView,getFootM
           <div class="laptop-card">
             <div class="card-top-row">
               <div class="card-title-group">
-                <h4 class="card-role">Software Engineer</h4>
+                <h4 class="card-role">Forward Deployed Engineer</h4>
                 <span class="card-company">EmendoAI</span>
               </div>
               <div class="card-timing-badge">Oct 2026 – Present · Remote</div>
@@ -183,19 +183,20 @@ export function createObjectSection({id,room,button,scene,image,getView,getFootM
               <span class="tech-pill tech-pill--blue">PostgreSQL</span>
               <span class="tech-pill tech-pill--red">Redis</span>
               <span class="tech-pill tech-pill--slate">Docker</span>
+              <span class="tech-pill tech-pill--slate">Caddy</span>
               <span class="tech-pill tech-pill--amber">Oracle Cloud</span>
             </div>
             <ul class="card-points">
-              <li>Architected and deployed separate <strong>API, worker, scheduler, and recovery services</strong> on an Oracle Cloud VM; built Admin, Producer, and Worker workflows to publish jobs and monitor queue health.</li>
-              <li>Used PostgreSQL as the source of truth and Redis for delivery; implemented a <strong>transactional outbox</strong> to guarantee zero job loss when publication fails.</li>
-              <li>Engineered <strong>idempotency, attempt fencing, leases, heartbeats, retries</strong>, and dead-letter queues for at-least-once execution under worker crashes and duplicate delivery.</li>
+              <li>Architected and deployed separate <strong>API, worker, scheduler, and recovery services</strong> on an Oracle Cloud VM; built Admin, Producer, and Worker workflows to publish jobs and monitor execution and queue health.</li>
+              <li>Used PostgreSQL as the source of truth and Redis for delivery; implemented a <strong>transactional outbox</strong> to prevent job loss when publication fails.</li>
+              <li>Added <strong>idempotency, attempt fencing, leases, heartbeats, retries</strong>, and dead-letter queues for at-least-once execution under worker crashes and duplicate delivery.</li>
             </ul>
           </div>
 
           <div class="laptop-card">
             <div class="card-top-row">
               <div class="card-title-group">
-                <h4 class="card-role">Legalos — Multi-Agent Legal RAG</h4>
+                <h4 class="card-role">Legalos (Ongoing)</h4>
                 <span class="card-subtitle">Autonomous Legal Question Decomposition & Statutory Retrieval</span>
               </div>
               <div class="card-actions-row">
@@ -212,9 +213,9 @@ export function createObjectSection({id,room,button,scene,image,getView,getFootM
               <span class="tech-pill tech-pill--cyan">Pydantic</span>
             </div>
             <ul class="card-points">
-              <li>Built a legal-document RAG system using LangGraph, Qdrant, and local language models, combining <strong>query rewriting, multi-query retrieval</strong>, and structured cited answers.</li>
-              <li>Developed automated retrieval and generation evaluations, improving an internal benchmark from <strong>33.93% to 43.37%</strong> through retrieval pipeline optimizations.</li>
-              <li>Architected a <strong>multi-agent RAG workflow</strong> that breaks down multi-issue questions, classifies each along intent axes, and coordinates specialist agents for statutory lookup and cited answers.</li>
+              <li>Architected an <strong>agentic RAG system</strong> using LangGraph, decomposing multi-issue legal queries into specialized retrieval and answer-generation workflows over Indian statutory documents.</li>
+              <li>Implemented <strong>hybrid retrieval</strong> combining BM25 and dense vector search with Reciprocal Rank Fusion (RRF), alongside hierarchical Act and section-level retrieval.</li>
+              <li>Built an automated <strong>LLM-as-a-judge evaluation framework</strong> with batch testing and benchmark aggregation, improving reported benchmark performance from <strong>33.93% to 58.79%</strong> across successive iterations.</li>
             </ul>
           </div>
 
@@ -277,7 +278,7 @@ export function createObjectSection({id,room,button,scene,image,getView,getFootM
               <span class="tech-pill">Next.js</span>
               <span class="tech-pill">Vue</span>
               <span class="tech-pill">HTML5</span>
-              <span class="tech-pill">CSS3 / WebGL</span>
+              <span class="tech-pill">CSS</span>
               <span class="tech-pill">Figma</span>
             </div>
           </div>
@@ -289,8 +290,18 @@ export function createObjectSection({id,room,button,scene,image,getView,getFootM
               <span class="tech-pill">Linux</span>
               <span class="tech-pill">Git</span>
               <span class="tech-pill">CI/CD</span>
-              <span class="tech-pill">AWS (EC2, S3, Lambda)</span>
+              <span class="tech-pill">AWS (EC2, Lambda, S3, DynamoDB)</span>
               <span class="tech-pill">Oracle Cloud</span>
+            </div>
+          </div>
+
+          <div class="skill-category-card">
+            <span class="category-title">Fundamentals</span>
+            <div class="skill-tags">
+              <span class="tech-pill">Data Structures & Algorithms</span>
+              <span class="tech-pill">OOP</span>
+              <span class="tech-pill">System Design</span>
+              <span class="tech-pill">Distributed Systems</span>
             </div>
           </div>
 
