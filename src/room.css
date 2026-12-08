@@ -417,3 +417,16 @@ body { background: #242b38; }
 .object-dialog--leaf .object-close {top:14px;right:18px;color:#a3f7c4;border-color:rgba(163,247,196,.4);}
 .object-dialog--leaf .object-close:hover,
 .object-dialog--leaf .object-close:focus-visible {color:#ffffff;background:rgba(163,247,196,.25);outline-color:#a3f7c4;}
+
+/* First-visit notice for touch devices: the room is built for a mouse or trackpad. */
+.device-notice {width:min(400px,calc(100vw - 32px));max-width:none;margin:auto;padding:0;border:0;background:transparent;color:#eee6d8;color-scheme:dark;overflow:visible;}
+.device-notice::backdrop {background:#101723b3;backdrop-filter:blur(3px);}
+.device-notice[open] {animation:deviceNoticeIn .35s cubic-bezier(.16,1,.3,1);}
+.device-notice-card {display:flex;flex-direction:column;align-items:center;margin:0;padding:34px 30px 26px;text-align:center;border:1px solid #d6c2a179;border-radius:22px;background:linear-gradient(145deg,#34394b,#202937 65%,#1b2432);box-shadow:0 30px 90px #070b13a8,inset 0 1px #ffffff18;}
+.device-notice-icon {width:46px;height:46px;margin-bottom:14px;color:#e2c29d;}
+.device-notice h2 {margin:0 0 12px;font:normal clamp(26px,7vw,32px)/1.1 Georgia,serif;letter-spacing:-.03em;color:#fff2df;}
+.device-notice p {margin:0 0 24px;font:15px/1.7 system-ui,sans-serif;color:#e5ded4;}
+.device-notice-ok {min-width:120px;padding:11px 28px;border:1px solid #d9aa74;border-radius:999px;background:#d9aa741f;color:#fff2df;font:600 15px/1 system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;transition:background .2s ease,color .2s ease;}
+.device-notice-ok:hover,.device-notice-ok:focus-visible {background:#e2c29d;color:#1b2432;outline:none;}
+@keyframes deviceNoticeIn {from{opacity:0;transform:translateY(14px) scale(.97);}to{opacity:1;transform:none;}}
+@media(prefers-reduced-motion:reduce){.device-notice[open]{animation:none;}}

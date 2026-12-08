@@ -273,4 +273,11 @@ if (window.ENABLE_GAZE_GRID || location.search.includes('grid') || location.path
     console.log(`phone: { center: [${artX}/2752, ${artY}/1536], radius: [40/2752, 45/1536], bounds: [${artX-35}, ${artY-40}, 70, 80] },`);
   });
 }
+// Touch-only devices get a one-time nudge: the room is made for a mouse or trackpad.
+const deviceNotice = document.querySelector('#device-notice');
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+if (deviceNotice && !finePointer.matches && !sessionStorage.getItem('device-notice-seen')) {
+  deviceNotice.addEventListener('close', () => sessionStorage.setItem('device-notice-seen', '1'), { once: true });
+  deviceNotice.showModal();
+}
 start();
